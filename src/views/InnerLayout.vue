@@ -155,10 +155,6 @@ section.container {
           display: none;
         }
 
-        nav.minor {
-          justify-content: flex-end;
-        }
-
         main {
           min-height: 500px;
         }

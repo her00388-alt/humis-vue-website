@@ -1,8 +1,7 @@
-nav.minor {
-    display: flex;
-    justify-content: center;
+nav {
+    text-align: center;
     font-size: 10px;
-    align-items: center;
+    text-transform: uppercase;
 
     a {
         color: var(--black);
@@ -22,27 +21,23 @@ nav.minor {
         &:last-of-type {
             border-right: none;
         }
-
-        &.active {
-            text-decoration: underline;
-        }
     }
 
-    &.top {
-        text-transform: uppercase;
-        margin-top: 5px;
-        order: -2;
+    &.drop-down-menu {
+        border: 1px solid black;
+        margin-top: 10px;
+
+        select {
+            width: 100%;
+        }
     }
 
     &.bottom {
         text-transform: lowercase;
-        margin-bottom: 5px;
     }
-}
 
-/* Tablet and up overrides */
-@media screen and (width >= 600px) {
-    nav.minor {
-        justify-content: flex-end;
+    /* Tablet and up overrides */
+    @media screen and (width >= 600px) {
+        text-align: right; /* Override the mobile property */
     }
 }

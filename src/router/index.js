@@ -1,7 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Homepage from '../views/HumisHomepage.vue'
-import AboutUs from "@/views/AboutUs.vue";
+
+import HumisHomepage from "@/views/HumisHomepage.vue";
+import AboutUs from '@/views/AboutUs.vue'
 import ContactUs from "@/views/ContactUs.vue";
+import FacultyAndStaffLandingPage from "@/views/faculty-and-staff/FacultyAndStaffLandingPage.vue";
+import FacultyListing from "@/views/faculty-and-staff/FacultyListing.vue";
+import StaffListing from "@/views/faculty-and-staff/StaffListing.vue";
+import NewFaculty from "@/views/faculty-and-staff/NewFaculty.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -9,10 +14,10 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: Homepage,
+      component: HumisHomepage,
       meta: {
-        title: 'HumisHomepage',
-        showInNav: false
+        title: 'Home page',
+        hideMe: true,
       }
     },
     {
@@ -21,18 +26,48 @@ const router = createRouter({
       component: AboutUs,
       meta: {
         title: 'About Us',
-        showInNav: true
+        showInNav: true,
       }
     },
     {
-      path: '/contact',
-      name: 'contact',
+      path: '/contact-us',
+      name: 'contact-us',
       component: ContactUs,
       meta: {
         title: 'Contact Us',
-        showInNav: true
+        showInNav: true,
       }
     },
+    {
+      path: '/faculty-and-staff',
+      name: 'faculty-and-staff',
+      component: FacultyAndStaffLandingPage,
+      /* These are this pages's (route's) child routes (or pages) */
+      children: [
+        {
+          path: 'new-faculty',
+          name: 'new-faculty',
+          component: NewFaculty,
+          showInNav: true,
+        },
+        {
+          path: 'faculty-listing',
+          name: 'faculty-listing',
+          component: FacultyListing,
+          showInNav: true,
+        },
+        {
+          path: 'staff-listing',
+          name: 'staff-listing',
+          component: StaffListing,
+          showInNav: true,
+        }
+      ],
+      meta: {
+        title: 'Faculty and Staff',
+        showInNav: true,
+      }
+    }
   ],
 })
 

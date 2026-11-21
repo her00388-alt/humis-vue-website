@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <nav class="minor bottom">
+  <nav class="bottom">
     <a href="#">Disclaimer</a>
     <a href="#">Text only</a>
     <a href="#">Webmaster</a>
@@ -11,5 +11,5 @@
 </template>
 
 <style scoped>
-@import '@/assets/top-bottom-navs.css';
+@import "@/assets/top-bottom-navs.css";
 </style>

@@ -5,8 +5,6 @@ import Image from "@/assets/files/Screenshot 2026-12-13 203948.png";
 <template>
   <section class="undergrad-page">
 
-    <h1>Undergraduate Students</h1>
-
     <section class="undergrad-content">
 
       <img :src="Image" alt="Students Studying">
@@ -53,7 +51,7 @@ import Image from "@/assets/files/Screenshot 2026-12-13 203948.png";
     }
 
     p {
-      line-height: 1.5;
+      line-height: 1;
       font-size: 0.85rem;
       margin-bottom: 20px;
     }

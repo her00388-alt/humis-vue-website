@@ -11,6 +11,8 @@ import FacultyDetails from "@/views/faculty-and-staff/FacultyDetails.vue";
 import UndergradLP from "@/views/undergrad/UndergradLP.vue";
 import Advising from "@/views/undergrad/Advising.vue";
 import UndergradLayout from "@/views/undergrad/UndergradLayout.vue";
+import AdvisingNav from "@/views/undergrad/AdvisingNav.vue";
+import UndergradNav from "@/views/undergrad/UndergradNav.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -93,13 +95,19 @@ const router = createRouter({
         {
           path: '',
           name: 'undergrad-lp',
-          component: UndergradLP,
+          components: {
+            default: UndergradLP,
+            sidenav: UndergradNav,
+          },
         },
         {
           path: 'advising',
           name: 'advising',
-          component: Advising,
-        }
+          components: {
+            default: Advising,
+            sidenav: AdvisingNav,
+          },
+        },
       ]
     }
   ],

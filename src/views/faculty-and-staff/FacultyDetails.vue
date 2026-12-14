@@ -1,7 +1,7 @@
 <script setup>
 import {ref, watch} from "vue";
 import {useRoute} from 'vue-router'
-import newFacultyData from "@/data/new-faculty-data.js";
+import newFacultyData from "@/Data/new-faculty-data.js";
 
 const route = useRoute()
 const facultyMember = ref(null)
@@ -23,7 +23,7 @@ watch(
   <div v-if="facultyMember" class="container">
     <h4 v-text="`${facultyMember.first_name} ${facultyMember.last_name}`"/>
 
-    <img :src="facultyMember.photo"/>
+    <img :src="facultyMember.photo" alt="students studying"/>
 
     <p v-text="facultyMember.profile"/>
 
